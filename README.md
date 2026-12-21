@@ -81,63 +81,156 @@ One dashboard where every incident has:
 
 IncidentHub uses a client-server design: React talks to an Express API, which stores data in MongoDB.
 
-<h3 align="center"><b>High-Level View</b></h3>
+<h3 align="center"><b> 1. High-Level View</b></h3>
 
 ```mermaid
 flowchart TD
-    A("<b>IT Support Engineer</b>") <--> B("<b>React + Vite</b><br>Screens and forms")
-    B <-->|"HTTP / JSON"| C("<b>Node.js + Express</b><br>API and logic")
-    C <-->|"Mongoose"| D[("<b>MongoDB</b><br>Incident data")]
+    USER["IT Support Engineer"]
+
+    subgraph FRONTEND["Frontend - React + Vite"]
+        UI["React User Interface"]
+        COMPONENTS["Pages and Components"]
+        API_CLIENT["API Client / HTTP Requests"]
+        UI --> COMPONENTS
+        COMPONENTS --> API_CLIENT
+    end
+
+    subgraph BACKEND["Backend - Node.js + Express"]
+        SERVER["Express Server"]
+        ROUTES["API Routes"]
+        CONTROLLER["Controllers"]
+        LOGIC["Application Logic"]
+        SERVER --> ROUTES
+        ROUTES --> CONTROLLER
+        CONTROLLER --> LOGIC
+    end
+
+    subgraph DATABASE["Database Layer"]
+        MONGOOSE["Mongoose Models"]
+        DB[("MongoDB")]
+        MONGOOSE --> DB
+    end
+
+    USER --> UI
+    API_CLIENT -->|"HTTP Request"| SERVER
+    LOGIC --> MONGOOSE
+    MONGOOSE -->|"Database Result"| LOGIC
+    LOGIC -->|"API Response"| API_CLIENT
+    API_CLIENT --> UI
 ```
 
-<h3 align="center"><b>Frontend Flow</b></h3>
+<h3 align="center"><b> 2. Frontend Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    A("<b>User Action</b>") --> B("<b>API Request</b>")
-    B --> C("<b>Response Received</b>")
-    C --> D("<b>Screen Updates</b>")
+    USER["User"]
+    APP["React Application"]
+    PAGE["Dashboard / Incident Pages"]
+    ACTION["User Action"]
+    STATE["Component State"]
+    API["API Client"]
+    DISPLAY["Updated UI"]
+
+    USER --> APP
+    APP --> PAGE
+    PAGE --> ACTION
+    ACTION --> STATE
+    STATE --> API
+    API -->|"Response Data"| STATE
+    STATE --> DISPLAY
 ```
 
 - Shows the dashboard, incident details and activity history
 - Collects new incidents through forms
 - Supports search, filtering and SLA visibility
 
-<h3 align="center"><b>Backend Flow</b></h3>
+<h3 align="center"><b>3. Backend Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    A("<b>Request</b>") --> B("<b>Middleware</b>")
-    B --> C("<b>Route</b>")
-    C --> D("<b>Controller</b><br>Checks input")
-    D --> E("<b>Logic</b><br>Incident and SLA rules")
-    E --> F("<b>Response</b>")
+    REQUEST["Incoming HTTP Request"]
+    SERVER["Express Server"]
+    MIDDLEWARE["Middleware"]
+    ROUTE["API Route"]
+    CONTROLLER["Controller"]
+    VALIDATION["Request Validation"]
+    SERVICE["Application Logic"]
+    MODEL["Mongoose Model"]
+    RESPONSE["HTTP Response"]
+
+    REQUEST --> SERVER
+    SERVER --> MIDDLEWARE
+    MIDDLEWARE --> ROUTE
+    ROUTE --> CONTROLLER
+    CONTROLLER --> VALIDATION
+    VALIDATION --> SERVICE
+    SERVICE --> MODEL
+    MODEL --> SERVICE
+    SERVICE --> RESPONSE
 ```
 
 - Routes each request to the right controller
 - Validates input where implemented
 - Applies incident and SLA logic
 
-<h3 align="center"><b>Database Flow</b></h3>
+<h3 align="center"><b>4. Database Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    A("<b>Application Logic</b>") <--> B("<b>Mongoose Model</b>")
-    B <--> C[("<b>MongoDB</b>")]
+    CONTROLLER["Backend Controller"]
+    MODEL["Mongoose Model"]
+    QUERY["Database Operation"]
+    DB[("MongoDB Database")]
+    RESULT["Database Result"]
+    RESPONSE["Controller Response"]
+
+    CONTROLLER --> MODEL
+    MODEL --> QUERY
+    QUERY --> DB
+    DB --> RESULT
+    RESULT --> MODEL
+    MODEL --> RESPONSE
 ```
 
 - Stores incidents, status and assignments
 - Keeps SLA data and investigation history
 
-<h3 align="center"><b>Error Handling</b></h3>
+<h3 align="center"><b>5. Error Handling</b></h3>
 
 ```mermaid
 flowchart TD
-    A("<b>Request</b>") --> B{"<b>Valid input?</b>"}
-    B -->|No| C("<b>Validation Error</b>")
-    B -->|Yes| D{"<b>Operation OK?</b>"}
-    D -->|No| E("<b>Server Error</b>")
-    D -->|Yes| F("<b>Success</b>")
+    REQUEST["Incoming Request"]
+    MIDDLEWARE["Express Middleware"]
+    ROUTE["API Route"]
+    CONTROLLER["Controller Processing"]
+    VALIDATION{"Input Valid?"}
+    DATABASE{"Database Operation Successful?"}
+    SUCCESS["Success Response"]
+    VALIDATION_ERROR["Validation Error Response"]
+    SERVER_ERROR["Processing / Server Error"]
+    DB_ERROR["Database Error Response"]
+    FRONTEND["Frontend Receives Response"]
+    UI["Display Result or Error"]
+
+    REQUEST --> MIDDLEWARE
+    MIDDLEWARE --> ROUTE
+    ROUTE --> CONTROLLER
+    CONTROLLER --> VALIDATION
+
+    VALIDATION -->|No| VALIDATION_ERROR
+    VALIDATION -->|Yes| DATABASE
+
+    DATABASE -->|Yes| SUCCESS
+    DATABASE -->|No| DB_ERROR
+
+    CONTROLLER -->|"Unexpected Exception"| SERVER_ERROR
+
+    SUCCESS --> FRONTEND
+    VALIDATION_ERROR --> FRONTEND
+    DB_ERROR --> FRONTEND
+    SERVER_ERROR --> FRONTEND
+
+    FRONTEND --> UI
 ```
 
 - The frontend receives the result and displays it
