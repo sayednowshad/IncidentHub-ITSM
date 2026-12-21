@@ -77,196 +77,71 @@ One dashboard where every incident has:
 
 ---
 
-## 4. System Architecture
+<h2 align="center"><b>System Architecture</b></h2>
 
-IncidentHub follows a client-server architecture using the MERN technology stack.
+IncidentHub uses a client-server design: React talks to an Express API, which stores data in MongoDB.
 
-The React frontend handles user interactions and communicates with the Express backend through HTTP requests. The backend processes incoming requests, executes application logic, interacts with MongoDB through Mongoose, and returns responses to the frontend.
-
-### 4.1 High-Level Architecture
+<h3 align="center"><b>High-Level View</b></h3>
 
 ```mermaid
 flowchart TD
-    USER["IT Support Engineer"]
-
-    subgraph FRONTEND["Frontend - React + Vite"]
-        UI["React User Interface"]
-        COMPONENTS["Pages and Components"]
-        API_CLIENT["API Client / HTTP Requests"]
-        UI --> COMPONENTS
-        COMPONENTS --> API_CLIENT
-    end
-
-    subgraph BACKEND["Backend - Node.js + Express"]
-        SERVER["Express Server"]
-        ROUTES["API Routes"]
-        CONTROLLER["Controllers"]
-        LOGIC["Application Logic"]
-        SERVER --> ROUTES
-        ROUTES --> CONTROLLER
-        CONTROLLER --> LOGIC
-    end
-
-    subgraph DATABASE["Database Layer"]
-        MONGOOSE["Mongoose Models"]
-        DB[("MongoDB")]
-        MONGOOSE --> DB
-    end
-
-    USER --> UI
-    API_CLIENT -->|"HTTP Request"| SERVER
-    LOGIC --> MONGOOSE
-    MONGOOSE -->|"Database Result"| LOGIC
-    LOGIC -->|"API Response"| API_CLIENT
-    API_CLIENT --> UI
+    A("<b>IT Support Engineer</b>") <--> B("<b>React + Vite</b><br>Screens and forms")
+    B <-->|"HTTP / JSON"| C("<b>Node.js + Express</b><br>API and logic")
+    C <-->|"Mongoose"| D[("<b>MongoDB</b><br>Incident data")]
 ```
 
-### 4.2 Frontend Architecture and Flow
-
-The frontend is developed using React and Vite. It provides the interface through which users interact with the incident management system.
+<h3 align="center"><b>Frontend Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    USER["User"]
-    APP["React Application"]
-    PAGE["Dashboard / Incident Pages"]
-    ACTION["User Action"]
-    STATE["Component State"]
-    API["API Client"]
-    DISPLAY["Updated UI"]
-
-    USER --> APP
-    APP --> PAGE
-    PAGE --> ACTION
-    ACTION --> STATE
-    STATE --> API
-    API -->|"Response Data"| STATE
-    STATE --> DISPLAY
+    A("<b>User Action</b>") --> B("<b>API Request</b>")
+    B --> C("<b>Response Received</b>")
+    C --> D("<b>Screen Updates</b>")
 ```
 
-**Frontend responsibilities:**
+- Shows the dashboard, incident details and activity history
+- Collects new incidents through forms
+- Supports search, filtering and SLA visibility
 
-- Display the incident dashboard.
-- Collect incident information through forms.
-- Display incident details and status.
-- Support searching and filtering.
-- Display SLA-related information.
-- Present incident activity history.
-- Update the interface using API response data.
-
-### 4.3 Backend Architecture and Flow
-
-The backend is developed using Node.js and Express.js. It receives HTTP requests, directs them through the API routes, processes application logic, and communicates with the database.
+<h3 align="center"><b>Backend Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    REQUEST["Incoming HTTP Request"]
-    SERVER["Express Server"]
-    MIDDLEWARE["Middleware"]
-    ROUTE["API Route"]
-    CONTROLLER["Controller"]
-    VALIDATION["Request Validation"]
-    SERVICE["Application Logic"]
-    MODEL["Mongoose Model"]
-    RESPONSE["HTTP Response"]
-
-    REQUEST --> SERVER
-    SERVER --> MIDDLEWARE
-    MIDDLEWARE --> ROUTE
-    ROUTE --> CONTROLLER
-    CONTROLLER --> VALIDATION
-    VALIDATION --> SERVICE
-    SERVICE --> MODEL
-    MODEL --> SERVICE
-    SERVICE --> RESPONSE
+    A("<b>Request</b>") --> B("<b>Middleware</b>")
+    B --> C("<b>Route</b>")
+    C --> D("<b>Controller</b><br>Checks input")
+    D --> E("<b>Logic</b><br>Incident and SLA rules")
+    E --> F("<b>Response</b>")
 ```
 
-**Backend responsibilities:**
+- Routes each request to the right controller
+- Validates input where implemented
+- Applies incident and SLA logic
 
-- Receive and process frontend API requests.
-- Route requests to the appropriate controllers.
-- Handle incident-related operations.
-- Validate incoming data where implemented.
-- Execute SLA and incident-related business logic.
-- Communicate with MongoDB through Mongoose.
-- Return appropriate HTTP responses.
-
-### 4.4 Database Architecture and Flow
-
-MongoDB is used for persistent storage. Mongoose provides the application-level data modeling and database interaction layer.
+<h3 align="center"><b>Database Flow</b></h3>
 
 ```mermaid
 flowchart TD
-    CONTROLLER["Backend Controller"]
-    MODEL["Mongoose Model"]
-    QUERY["Database Operation"]
-    DB[("MongoDB Database")]
-    RESULT["Database Result"]
-    RESPONSE["Controller Response"]
-
-    CONTROLLER --> MODEL
-    MODEL --> QUERY
-    QUERY --> DB
-    DB --> RESULT
-    RESULT --> MODEL
-    MODEL --> RESPONSE
+    A("<b>Application Logic</b>") <--> B("<b>Mongoose Model</b>")
+    B <--> C[("<b>MongoDB</b>")]
 ```
 
-**Database responsibilities:**
+- Stores incidents, status and assignments
+- Keeps SLA data and investigation history
 
-- Store incident records.
-- Maintain incident details and status information.
-- Store assignment and SLA-related data.
-- Maintain investigation activity records.
-- Retrieve incident information for dashboard and detail views.
-
-### 4.5 Error Handling Flow
-
-The application handles errors across the request-processing path. The exact response depends on the validation, controller, and error-handling implementation.
+<h3 align="center"><b>Error Handling</b></h3>
 
 ```mermaid
 flowchart TD
-    REQUEST["Incoming Request"]
-    MIDDLEWARE["Express Middleware"]
-    ROUTE["API Route"]
-    CONTROLLER["Controller Processing"]
-    VALIDATION{"Input Valid?"}
-    DATABASE{"Database Operation Successful?"}
-    SUCCESS["Success Response"]
-    VALIDATION_ERROR["Validation Error Response"]
-    SERVER_ERROR["Processing / Server Error"]
-    DB_ERROR["Database Error Response"]
-    FRONTEND["Frontend Receives Response"]
-    UI["Display Result or Error"]
-
-    REQUEST --> MIDDLEWARE
-    MIDDLEWARE --> ROUTE
-    ROUTE --> CONTROLLER
-    CONTROLLER --> VALIDATION
-
-    VALIDATION -->|No| VALIDATION_ERROR
-    VALIDATION -->|Yes| DATABASE
-
-    DATABASE -->|Yes| SUCCESS
-    DATABASE -->|No| DB_ERROR
-
-    CONTROLLER -->|"Unexpected Exception"| SERVER_ERROR
-
-    SUCCESS --> FRONTEND
-    VALIDATION_ERROR --> FRONTEND
-    DB_ERROR --> FRONTEND
-    SERVER_ERROR --> FRONTEND
-
-    FRONTEND --> UI
+    A("<b>Request</b>") --> B{"<b>Valid input?</b>"}
+    B -->|No| C("<b>Validation Error</b>")
+    B -->|Yes| D{"<b>Operation OK?</b>"}
+    D -->|No| E("<b>Server Error</b>")
+    D -->|Yes| F("<b>Success</b>")
 ```
 
-**Error-handling responsibilities:**
-
-- Handle invalid or incomplete request data.
-- Handle errors during incident processing.
-- Handle database operation failures.
-- Return HTTP responses to the frontend.
-- Allow the frontend to display operation results or errors.
+- The frontend receives the result and displays it
+- Exact error responses depend on the controller implementation
 
 ---
 
