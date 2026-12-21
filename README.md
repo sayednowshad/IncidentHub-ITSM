@@ -19,14 +19,14 @@
 
 <div align="center">
     
-## Overview
+## 1. Overview
 IncidentHub is an internal tool for IT support teams to log, assign and resolve incidents in one place.
 
-## The Problem
+## 2. The Problem
 Incidents arrive through email and chat, then get buried.<br>
 Ownership is unclear, updates are scattered, and SLA breaches are often noticed too late.
 
-## The Solution
+## 3. The Solution
 One dashboard where every incident has:
 
 **1. An owner:** the engineer responsible for it<br>
@@ -40,7 +40,7 @@ One dashboard where every incident has:
 
 <div align="center">
 
-## Key Features
+## 4. Key Features
 
 | Feature | What it does | Why it matters |
 |:---|:---|:---|
@@ -61,7 +61,7 @@ One dashboard where every incident has:
 
 <div align="center">
 
-## Tech Stack
+## 5. Tech Stack
 
 | Layer | Technology | Role |
 |:---|:---|:---|
@@ -76,7 +76,7 @@ One dashboard where every incident has:
 
 ---
 
-<h2 align="center"><b>System Architecture</b></h2>
+<h2 align="center"><b> 6. System Architecture</b></h2>
 
 <h3 align="center"><b> 1. High-Level View</b></h3>
 
@@ -293,7 +293,7 @@ flowchart TD
 </table>
 
 
-<h2 align="center"><b> Getting Started</b> </h2>
+<h2 align="center"><b> 7. Getting Started</b> </h2>
 
 **You need:** Node.js, npm, MongoDB and Git.
 
@@ -334,7 +334,7 @@ Open `http://localhost:5173`
 
 **Demo data (optional):** run `npm run seed` in `server`. It may replace existing records.
 
-<h2 align="center"><b>Testing</b></h2>
+<h2 align="center"><b>8. Testing</b></h2>
 
 ```bash
 cd server && npm test            # backend tests
@@ -343,7 +343,7 @@ cd ../client && npm run build    # production build
 
 **Manual checks:** create an incident, search and filter, update status, view the timeline and SLA, then refresh to confirm data is saved.
 
-<h2 align="center"><b>AI-Assisted Development</b></h2>
+<h2 align="center"><b> 9. AI-Assisted Development</b></h2>
 
 CodeZero supported these areas. Its suggestions were checked against the source code.
 
@@ -353,7 +353,7 @@ CodeZero supported these areas. Its suggestions were checked against the source 
 - **Error handling:** reviewing validation and failure paths
 - **Testing:** identifying test scenarios
 
-<h2 align="center"><b>Limitations and Roadmap</b></h2>
+<h2 align="center"><b> 10. Limitations and Roadmap</b></h2>
 
 - Login and role-based access
 - Real-time notifications and SLA escalation
@@ -361,7 +361,7 @@ CodeZero supported these areas. Its suggestions were checked against the source 
 - Advanced reports and external integrations
 - Monitoring and load testing
 
-<h2 align="center"><b>Project Structure</b></h2>
+<h2 align="center"><b> 11. Project Structure</b></h2>
 
 ```text
 incidenthub/
