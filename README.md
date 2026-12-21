@@ -60,6 +60,32 @@
 ---
 
 <div align="center">
+<h2 align="center"><b>4.2 Engineering Approach</b></h2>
+
+<h3 align="center"><b>1. SOLID Principles: Practical Application</b></h3>
+
+*The project follows modular design practices inspired by SOLID principles to improve code organization and maintainability.*
+
+| Principle | Practical Application |
+|---|---|
+| Single Responsibility (SRP) | Separating API routes, controllers, and database models based on their responsibilities. |
+| Open/Closed (OCP) | Keeping incident-related functionality modular so new features can be added with minimal changes to existing code. |
+| Liskov Substitution (LSP) | Maintaining consistent interfaces and expected behavior when interchangeable implementations are introduced. |
+| Interface Segregation (ISP) | Keeping module dependencies focused on the specific functionality they require. |
+| Dependency Inversion (DIP) | Keeping business logic from depending unnecessarily on low-level infrastructure details. |
+
+<h3 align="center"><b>2. Scaling Strategy (Planned)</b></h3>
+
+Horizontal scaling is the preferred path: run more API instances as traffic grows.
+**1. Why:** incident traffic can spike during outages, and extra instances share the load
+**2. Reliability:** if one instance fails, others can keep serving requests
+**Next steps:** keep the API stateless, add a load balancer, index common queries and load test
+
+    
+</div>
+
+---
+<div align="center">
 
 ## 5. Tech Stack
 
