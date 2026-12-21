@@ -20,16 +20,16 @@
 <div align="center">
     
 ## 1. Overview
-IncidentHub is an internal tool for IT support teams to log, assign and resolve incidents in one place.
+*"IncidentHub is an internal tool for IT support teams to log, assign and resolve incidents in one place."*
 
 ## 2. The Problem
-Incidents arrive through email and chat, then get buried.<br>
-Ownership is unclear, updates are scattered, and SLA breaches are often noticed too late.
+*"Incidents arrive through email and chat, then get buried."*<br>
+*"Ownership is unclear, updates are scattered, and SLA breaches are often noticed too late."*
 
 ## 3. The Solution
-One dashboard where every incident has:
+*"One dashboard where every incident has:"*
 
-**1. An owner:** the engineer responsible for it<br>
+**1. An owner:** The engineer responsible for it<br>
 **2. A priority:** Critical, High, Medium or Low<br>
 **3. A status:** Open, In Progress or Resolved<br>
 **4. A deadline:** SLA targets you can see<br>
