@@ -225,7 +225,7 @@ flowchart TD
 
 <h2 align="center"> <b> 5. Application Features - Screenshots</b> </h2>
 
-<h3 align="center">Dashboard</h3>
+<h3 align="center"> <b> 1.Dashboard </b> </h3>
 <table>
   <tr>
     <th width="50%">1.</th>
@@ -245,12 +245,19 @@ flowchart TD
   </tr>
 </table>
 
-<h3 align="center">Activity Timeline</h3>
-<p align="center">
-  <img width="600" src="https://github.com/user-attachments/assets/84c1502c-fe2b-4775-8540-5b6bb0fa3a18" alt="Activity Timeline" />
-</p>
+<h3 align="center"><b>2. Activity Timeline </b></h3>
+<table align="center">
+  <tr>
+    <th>Activity Timeline View</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="600" src="https://github.com/user-attachments/assets/84c1502c-fe2b-4775-8540-5b6bb0fa3a18" alt="Activity Timeline" />
+    </td>
+  </tr>
+</table>
 
-<h3 align="center">MongoDB Data</h3>
+<h3 align="center"><b> 3. MongoDB Data </b> </h3>
 <table>
   <tr>
     <th width="50%">1. Mongo Shell</th>
@@ -268,7 +275,7 @@ flowchart TD
   </tr>
 </table>
 
-<h3 align="center">Development with CodeZero</h3>
+<h3 align="center"><b> 4. Development with CodeZero </b> </h3>
 <table>
   <tr>
     <th width="50%">1. </th>
@@ -287,7 +294,7 @@ flowchart TD
 </table>
 
 
-<h2 align="center"><b>Getting Started</b></h2>
+<h2 align="center"><b> Getting Started</b> </h2>
 
 **You need:** Node.js, npm, MongoDB and Git.
 
