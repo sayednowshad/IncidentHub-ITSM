@@ -1,12 +1,10 @@
-# IncidentHub – IT Incident Management Platform
-
 <div align="center">
 
-# IncidentHub
+# IncidentHub – IT Incident Management Platform
 
 ### A MERN Stack-Based IT Incident Management Platform
 
-*A centralized platform for reporting, tracking, assigning, and managing IT incidents with severity classification, SLA monitoring, and investigation history.*
+"A centralized platform for reporting, tracking, assigning, and managing IT incidents with severity classification, SLA monitoring, and investigation history."
 
 ![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-Build_Tool-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -15,70 +13,67 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Mongoose](https://img.shields.io/badge/Mongoose-ODM-880000?style=for-the-badge)
 
-**Technical Assessment:** MERN Stack Software Development Assignment  
-**Development Tool:** CodeZero
+</div>
+
+---
+
+<div align="center">
+
+## Overview
+
+IncidentHub is an internal tool for IT support teams to log, assign and resolve incidents in one place.
+
+## The Problem
+Incidents arrive through email and chat, then get buried.<br>
+Ownership is unclear, updates are scattered, and SLA breaches are often noticed too late.
+
+## The Solution
+One dashboard where every incident has:
+
+**1. An owner:** the engineer responsible for it<br>
+**2. A priority:** Critical, High, Medium or Low<br>
+**3. A status:** Open, In Progress or Resolved<br>
+**4. A deadline:** SLA targets you can see<br>
+**5. A history:** every investigation update on a timeline
+
+</div>
+
+
+<div align="center">
+
+## Key Features
+
+| Feature | What it does | Why it matters |
+|:---|:---|:---|
+| **Dashboard** | Shows current incidents and key counts | See what needs attention |
+| **Incident Logging** | Records a new issue with its details | Nothing gets lost in chat |
+| **Severity** | Marks it Critical, High, Medium or Low | Urgent issues come first |
+| **Affected Service** | Tags the service with the problem | Know what is impacted |
+| **Assignment** | Gives the incident to an engineer | One clear owner |
+| **Status Tracking** | Open, In Progress, Resolved | Know where each issue stands |
+| **Search & Filter** | Finds incidents quickly | Less scrolling |
+| **SLA Monitoring** | Shows targets and deadlines | Spot delays early |
+| **Activity Timeline** | Logs investigation updates | Easy handover between engineers |
+| **Analytics** | Summarizes incident data | Spot patterns and trouble areas |
 
 </div>
 
 ---
 
-## 1. Project Overview
+<div align="center">
 
-IncidentHub is an internal IT incident management platform designed to help IT support teams manage technical issues through a centralized application.
+## Tech Stack
 
-In many organizations, IT incidents are reported through emails, messages, or separate communication channels. This can make it difficult to track issue ownership, monitor resolution progress, and identify incidents that are approaching or exceeding their expected resolution time.
+| Layer | Technology | Role |
+|:---|:---|:---|
+| **Frontend** | React + Vite | Builds the UI, with fast dev and production builds |
+| **Backend** | Node.js + Express | Runs the server and REST API |
+| **Database** | MongoDB + Mongoose | Stores and models incident data |
+| **Language** | JavaScript | One language across frontend and backend |
+| **Version Control** | Git + GitHub | Tracks changes and hosts the code |
+| **AI Assistance** | CodeZero | Code analysis and development support |
 
-IncidentHub provides a centralized interface where incidents can be created, assigned, categorized, monitored, and updated throughout their lifecycle.
-
-The application brings incident information, severity levels, service details, SLA deadlines, and investigation activities together in one place.
-
-### Problem Statement
-
-- Incident information can become scattered across different communication channels.
-- Support teams may find it difficult to track incident ownership.
-- There may be limited visibility into incident severity and resolution progress.
-- SLA deadlines can be difficult to monitor manually.
-- Investigation updates and incident history need a centralized record.
-
-### Proposed Solution
-
-IncidentHub addresses these problems through a centralized incident management dashboard with incident tracking, assignment, severity classification, SLA visibility, and activity history.
-
----
-
-## 2. Key Features and Use Cases
-
-| Feature | Description | Use Case |
-|---|---|---|
-| Incident Dashboard | Displays incident statistics and an overview of current incidents. | Helps support teams understand the current incident situation. |
-| Incident Creation | Allows users to report new IT incidents with relevant details. | Records technical issues in a structured format. |
-| Severity Classification | Categorizes incidents as Critical, High, Medium, or Low. | Helps identify incidents according to their impact and urgency. |
-| Service Categorization | Associates incidents with the affected service. | Helps identify which technical service is experiencing problems. |
-| Engineer Assignment | Assigns incidents to responsible engineers. | Establishes ownership and responsibility. |
-| Incident Status Tracking | Tracks incidents through Open, In Progress, and Resolved states. | Helps teams monitor resolution progress. |
-| Search and Filtering | Supports finding incidents using available search and filter options. | Makes incident management easier as records increase. |
-| SLA Monitoring | Displays SLA targets and deadline-related information. | Helps identify incidents that require timely attention. |
-| Activity Timeline | Maintains investigation updates and activity history. | Provides visibility into the actions taken during incident resolution. |
-| Incident Analytics | Provides an overview of incident-related information. | Helps support teams understand incident distribution and trends. |
-
----
-
-## 3. Technology Stack
-
-| Category | Technology | Purpose |
-|---|---|---|
-| Frontend | React.js | User interface and component-based development |
-| Frontend Build Tool | Vite | Development server and production build |
-| Programming Language | JavaScript | Frontend and backend application logic |
-| Backend Runtime | Node.js | Server-side JavaScript execution |
-| Backend Framework | Express.js | REST API development and request handling |
-| Database | MongoDB | Persistent incident data storage |
-| ODM | Mongoose | MongoDB schema modeling and database operations |
-| API Communication | HTTP / REST | Communication between frontend and backend |
-| Development Tool | CodeZero | Repository analysis and AI-assisted development activities |
-| API Testing | [Add actual tool used] | API request and response verification |
-| Version Control | Git | Source code version management |
-| Repository Hosting | GitHub | Public project repository and documentation |
+</div>
 
 ---
 
