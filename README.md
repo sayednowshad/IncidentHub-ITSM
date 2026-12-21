@@ -79,8 +79,6 @@ One dashboard where every incident has:
 
 <h2 align="center"><b>System Architecture</b></h2>
 
-IncidentHub uses a client-server design: React talks to an Express API, which stores data in MongoDB.
-
 <h3 align="center"><b> 1. High-Level View</b></h3>
 
 ```mermaid
@@ -140,10 +138,6 @@ flowchart TD
     STATE --> DISPLAY
 ```
 
-- Shows the dashboard, incident details and activity history
-- Collects new incidents through forms
-- Supports search, filtering and SLA visibility
-
 <h3 align="center"><b>3. Backend Flow</b></h3>
 
 ```mermaid
@@ -169,10 +163,6 @@ flowchart TD
     SERVICE --> RESPONSE
 ```
 
-- Routes each request to the right controller
-- Validates input where implemented
-- Applies incident and SLA logic
-
 <h3 align="center"><b>4. Database Flow</b></h3>
 
 ```mermaid
@@ -191,9 +181,6 @@ flowchart TD
     RESULT --> MODEL
     MODEL --> RESPONSE
 ```
-
-- Stores incidents, status and assignments
-- Keeps SLA data and investigation history
 
 <h3 align="center"><b>5. Error Handling</b></h3>
 
@@ -232,9 +219,6 @@ flowchart TD
 
     FRONTEND --> UI
 ```
-
-- The frontend receives the result and displays it
-- Exact error responses depend on the controller implementation
 
 ---
 
