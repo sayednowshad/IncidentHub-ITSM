@@ -1,6 +1,6 @@
 <div align="center">
 
-# IncidentHub – IT Incident Management Platform
+# ⚡ IncidentHub – IT Incident Management Platform ⚡
 
 ### A MERN Stack-Based IT Incident Management Platform
 
