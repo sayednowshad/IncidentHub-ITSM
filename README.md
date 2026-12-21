@@ -238,64 +238,83 @@ flowchart TD
 
 ---
 
-## 5. Application Features – Screenshots
 
-The following screenshots demonstrate the actual application interface and its main functionality.
+<h2 align="center"> <b> 5. Application Features - Screenshots</b> </h2>
 
-> Replace the image paths below with your actual screenshots.
+<h3 align="center">Dashboard</h3>
+<table>
+  <tr>
+    <th width="50%">1.</th>
+    <th width="50%">2. </th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/b485fbce-ffbf-4693-a6d6-330415c333c9" alt="Dashboard 1" /></td>
+    <td><img src="https://github.com/user-attachments/assets/57167cc6-6c12-4f6a-a136-09dfe139aa0b" alt="Dashboard 2" /></td>
+  </tr>
+  <tr>
+    <th>3. </th>
+    <th>4. </th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/f235e48c-fd70-44ff-8dab-8681b586ee27" alt="Dashboard 3" /></td>
+    <td><img src="https://github.com/user-attachments/assets/a22385dc-0cb9-451e-9636-0b8e24ae95af" alt="Dashboard 4" /></td>
+  </tr>
+</table>
 
-### 5.1 Dashboard
+<h3 align="center">Activity Timeline</h3>
+<p align="center">
+  <img width="600" src="https://github.com/user-attachments/assets/84c1502c-fe2b-4775-8540-5b6bb0fa3a18" alt="Activity Timeline" />
+</p>
 
-![IncidentHub Dashboard](docs/screenshots/dashboard.png)
+<h3 align="center">MongoDB Data</h3>
+<table>
+  <tr>
+    <th width="50%">1. Mongo Shell</th>
+    <th width="50%">2. Database View</th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/d2630ffb-e350-46d4-ab34-b92eed693c97" alt="Mongo Shell" /></td>
+    <td><img src="https://github.com/user-attachments/assets/bf9954ea-827a-42b7-9891-a27b3c176c4e" alt="Database view" /></td>
+  </tr>
+  <tr>
+    <th colspan="2">3. Database View</th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img width="70%" src="https://github.com/user-attachments/assets/e490be37-f9aa-442a-9ec1-b760037b5c08" alt="Database view 2" /></td>
+  </tr>
+</table>
 
-### 5.2 Create Incident
+<h3 align="center">Development with CodeZero</h3>
+<table>
+  <tr>
+    <th width="50%">1. </th>
+    <th width="50%">2. </th>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/6cbd666c-0185-4614-be9b-c356db9f2e0d" alt="CodeZero 1" /></td>
+    <td><img src="https://github.com/user-attachments/assets/53dbbbfa-8865-47f6-956f-5459284ebd40" alt="CodeZero 2" /></td>
+  </tr>
+  <tr>
+    <th colspan="2">3.</th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img width="70%" src="https://github.com/user-attachments/assets/7e482daf-d83a-4244-b692-4a6d401ed478" alt="CodeZero 3" /></td>
+  </tr>
+</table>
 
-![Create Incident](docs/screenshots/create-incident.png)
 
-### 5.3 Incident Details
+<h2 align="center"><b>Getting Started</b></h2>
 
-![Incident Details](docs/screenshots/incident-details.png)
+**You need:** Node.js, npm, MongoDB and Git.
 
-### 5.4 Incident Activity Timeline
-
-![Incident Activity Timeline](docs/screenshots/activity-timeline.png)
-
-### 5.5 Search and Filtering
-
-![Incident Search and Filtering](docs/screenshots/search-filter.png)
-
-### 5.6 SLA Monitoring
-
-![SLA Monitoring](docs/screenshots/sla-monitoring.png)
-
----
-
-## 6. Installation and Execution
-
-### Prerequisites
-
-Make sure the following tools are installed:
-
-- Node.js and npm
-- MongoDB
-- Git
-- A code editor such as Visual Studio Code
-
-### Step 1: Clone the Repository
+**1. Clone**
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/incidenthub-it-incident-management.git
 cd incidenthub-it-incident-management
 ```
 
-### Step 2: Backend Setup
-
-```bash
-cd server
-npm install
-```
-
-Create a `.env` file inside the `server` directory:
+**2. Backend** (create `server/.env`)
 
 ```env
 PORT=5000
@@ -303,311 +322,63 @@ MONGODB_URI=mongodb://127.0.0.1:27017/incidenthub
 CLIENT_URL=http://localhost:5173
 ```
 
-Start the backend:
-
 ```bash
+cd server
+npm install
 npm run dev
 ```
 
-Backend URL:
-
-```text
-http://localhost:5000
-```
-
-### Step 3: Frontend Setup
-
-Open a separate terminal:
-
-```bash
-cd client
-npm install
-```
-
-Create a `.env` file inside the `client` directory:
+**3. Frontend** (new terminal, create `client/.env`)
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Start the frontend:
-
 ```bash
+cd client
+npm install
 npm run dev
 ```
 
-Frontend URL:
+Open `http://localhost:5173`
 
-```text
-http://localhost:5173
-```
+**Demo data (optional):** run `npm run seed` in `server`. It may replace existing records.
 
-### Step 4: Optional Demo Data
-
-To insert sample incident records, run the seed command from the server directory:
+<h2 align="center"><b>Testing</b></h2>
 
 ```bash
-npm run seed
+cd server && npm test            # backend tests
+cd ../client && npm run build    # production build
 ```
 
-**Note:** The seed script may replace existing incident records. Use it only when you intend to reset the demo data.
+**Manual checks:** create an incident, search and filter, update status, view the timeline and SLA, then refresh to confirm data is saved.
 
----
+<h2 align="center"><b>AI-Assisted Development</b></h2>
 
-## 7. Testing and Verification
+CodeZero supported these areas. Its suggestions were checked against the source code.
 
-The application should be verified through backend tests, frontend build validation, and manual functional checks.
+- **Architecture:** tracing the React, Express and MongoDB flow
+- **Incident lifecycle:** reviewing creation and status updates
+- **SLA logic:** examining deadlines and edge cases
+- **Error handling:** reviewing validation and failure paths
+- **Testing:** identifying test scenarios
 
-### 7.1 Backend Tests
+<h2 align="center"><b>Limitations and Roadmap</b></h2>
 
-Run from the `server` directory:
+- Login and role-based access
+- Real-time notifications and SLA escalation
+- Security hardening, including rate limiting
+- Advanced reports and external integrations
+- Monitoring and load testing
 
-```bash
-npm test
-```
-
-### 7.2 Frontend Production Build
-
-Run from the `client` directory:
-
-```bash
-npm run build
-```
-
-### 7.3 Manual Verification Checklist
-
-| Test Scenario | Expected Result | Result |
-|---|---|---|
-| Dashboard loading | Dashboard information is displayed. | [Record result] |
-| Create incident | New incident is saved and displayed. | [Record result] |
-| Required field validation | Invalid input is handled appropriately. | [Record result] |
-| Incident search | Matching incidents are displayed. | [Record result] |
-| Severity filtering | Incidents are filtered by severity. | [Record result] |
-| Status update | Incident status is updated. | [Record result] |
-| Activity timeline | Investigation activity is displayed. | [Record result] |
-| SLA information | SLA deadline information is displayed. | [Record result] |
-| Data persistence | Saved incident data remains after refreshing. | [Record result] |
-
-Only mark a test as passed after actually performing it.
-
----
-
-## 8. Known Limitations
-
-The current version is a focused incident management prototype. The following are areas that may require further development:
-
-- **Authentication and Authorization:** User login, role-based access, and permission management are not included in the current scope.
-- **Real-Time Notifications:** Automated email, SMS, or push notifications are not implemented.
-- **External Integrations:** Integration with enterprise monitoring and ticketing platforms is not included.
-- **Advanced Analytics:** More detailed reporting, historical trends, and export functionality could be added.
-- **Scalability:** Production deployment would require additional performance testing, monitoring, and infrastructure planning.
-- **Security Hardening:** Production usage would require a complete security review, including authentication, authorization, rate limiting, and input-handling controls.
-
----
-
-## 9. AI-Assisted Development – CodeZero
-
-CodeZero was used as the mandatory AI-assisted development tool during the development and analysis of IncidentHub.
-
-The purpose was to understand the existing codebase, investigate application behavior, review implementation decisions, and support documentation.
-
-AI-generated suggestions were treated as development assistance, not as proof of correctness. Relevant findings were reviewed against the source code and verified independently.
-
-### 9.1 Development Activities
-
-The following activities document the CodeZero workflow. Retain only activities actually performed and update each outcome with the real result.
-
-#### Activity 01 – Repository Architecture Analysis
-
-**Objective:** Understand the overall architecture and the responsibilities of the frontend, backend, and database layers.
-
-**How CodeZero helped:**
-- Assisted in identifying the application structure.
-- Helped trace the communication between React, Express, and MongoDB.
-- Supported the creation of the architecture documentation and Mermaid diagrams.
-
-**Independent verification:**
-- Reviewed the actual project directories and source files.
-- Checked the frontend API integration and backend request flow.
-- Compared the generated architecture with the implementation.
-
-**Outcome:** [Record the actual documentation or findings completed.]
-
-**Evidence:** `docs/code0/activity-01-architecture.png`
-
-#### Activity 02 – Incident Lifecycle Analysis
-
-**Objective:** Understand how an incident moves through the application, from creation to status updates and resolution.
-
-**How CodeZero helped:**
-- Assisted in tracing incident-related requests.
-- Helped identify the relevant frontend and backend responsibilities.
-- Highlighted areas to inspect in the incident lifecycle.
-
-**Independent verification:**
-- Followed the actual incident creation and update flow.
-- Reviewed the relevant controller and model logic.
-- Checked the behavior through the running application.
-
-**Outcome:** [Record the actual findings and verified behavior.]
-
-**Evidence:** `docs/code0/activity-02-incident-lifecycle.png`
-
-#### Activity 03 – SLA Logic Review
-
-**Objective:** Examine how SLA targets, deadlines, and overdue information are handled.
-
-**How CodeZero helped:**
-- Assisted in understanding the SLA-related implementation.
-- Helped identify relevant calculation logic and possible edge cases.
-- Suggested areas that required closer review.
-
-**Independent verification:**
-- Reviewed the actual SLA calculation implementation.
-- Checked deadline-related behavior against the source code.
-- Verified the relevant scenarios in the application or tests.
-
-**Outcome:** [Record the actual findings or changes.]
-
-**Evidence:** `docs/code0/activity-03-sla-analysis.png`
-
-#### Activity 04 – Validation and Error-Handling Review
-
-**Objective:** Review how invalid requests and processing failures are handled.
-
-**How CodeZero helped:**
-- Assisted in identifying validation and error-handling paths.
-- Helped review potential failure scenarios.
-- Provided suggestions for improving request reliability.
-
-**Independent verification:**
-- Inspected the actual middleware, routes, and controllers.
-- Checked the application's response to invalid input.
-- Reviewed any suggested changes before accepting them.
-
-**Outcome:** [Record the actual findings or implemented improvements.]
-
-**Evidence:** `docs/code0/activity-04-error-handling.png`
-
-#### Activity 05 – Testing and Reliability Review
-
-**Objective:** Identify important test scenarios and areas that need additional verification.
-
-**How CodeZero helped:**
-- Assisted in reviewing the existing test coverage.
-- Suggested additional scenarios for incident operations.
-- Helped identify possible edge cases.
-
-**Independent verification:**
-- Ran the available backend tests.
-- Ran the frontend production build.
-- Checked the relevant application behavior manually.
-
-**Outcome:** [Record actual test results and remaining gaps.]
-
-**Evidence:** `docs/code0/activity-05-testing-review.png`
-
-### 9.2 CodeZero Evidence Gallery
-
-The following images provide evidence of the AI-assisted development activities.
-
-| Activity | Evidence |
-|---|---|
-| Architecture Analysis | `docs/code0/activity-01-architecture.png` |
-| Incident Lifecycle | `docs/code0/activity-02-incident-lifecycle.png` |
-| SLA Analysis | `docs/code0/activity-03-sla-analysis.png` |
-| Error-Handling Review | `docs/code0/activity-04-error-handling.png` |
-| Testing and Reliability | `docs/code0/activity-05-testing-review.png` |
-
-> Evidence should show the actual CodeZero prompts, responses, analysis, or relevant code changes. Do not use recreated or fabricated screenshots.
-
----
-
-## 10. Project Demonstration
-
-A short demonstration video is provided to show the main IncidentHub workflow.
-
-**Demo Video:** [Add your demonstration video link here]
-
-The demonstration should cover:
-
-1. Opening the IncidentHub dashboard.
-2. Creating a new incident.
-3. Viewing the incident in the dashboard or incident list.
-4. Opening incident details.
-5. Updating its status.
-6. Adding or viewing an activity update.
-7. Reviewing SLA-related information.
-
----
-
-## 11. Future Improvements
-
-Potential improvements for future versions include:
-
-- Authentication and role-based access control.
-- Real-time incident notifications.
-- Engineer workload and assignment management.
-- Advanced SLA escalation workflows.
-- Incident analytics and downloadable reports.
-- Integration with external monitoring systems.
-- Deployment with production monitoring and logging.
-
----
-
-## 12. Repository Structure
+<h2 align="center"><b>Project Structure</b></h2>
 
 ```text
 incidenthub/
-│
-├── client/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── ...
-│
-├── server/
-│   ├── src/
-│   ├── package.json
-│   └── ...
-│
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── screenshots/
-│   │   ├── dashboard.png
-│   │   ├── create-incident.png
-│   │   ├── incident-details.png
-│   │   ├── activity-timeline.png
-│   │   ├── search-filter.png
-│   │   └── sla-monitoring.png
-│   │
-│   └── code0/
-│       ├── activity-01-architecture.png
-│       ├── activity-02-incident-lifecycle.png
-│       ├── activity-03-sla-analysis.png
-│       ├── activity-04-error-handling.png
-│       └── activity-05-testing-review.png
-│
+├── client/      # React + Vite
+├── server/      # Node.js + Express
 ├── .gitignore
 └── README.md
 ```
 
-*The structure above is a documentation guide. Keep only files and directories that actually exist in your repository.*
-
----
-
-## 13. Author and Repository
-
-**Project:** IncidentHub – IT Incident Management Platform  
-**Assignment:** MERN Stack Software Development Assessment  
-**Repository:** [GitHub Repository](https://github.com/YOUR_USERNAME/incidenthub-it-incident-management)
-
----
-
-<div align="center">
-
-### Built with React, Node.js, Express, and MongoDB
-
-**IncidentHub – Bringing IT incident management into one place.**
-
-</div>
+<p align="center"><b>IncidentHub: IT incident management in one place.</b></p>
